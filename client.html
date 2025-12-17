@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="client.css">
+</head>
+<body>
+
+<header>Hotel Booking — Проверка занятости</header>
+
+<div class="container">
+
+  <div class="controls">
+    <label>С: <input type="date" id="fromDate"></label>
+    <label>По: <input type="date" id="toDate"></label>
+
+    <button id="checkBtn">Показать статусы</button>
+    <button id="bookBtn">Забронировать выбранный</button>
+    <button id="cancelOpenBtn">Отменить бронирование</button>
+  </div>
+
+  <table id="roomsTable">
+    <thead>
+      <tr>
+        <th>Фото</th>
+        <th>№</th>
+        <th>Тип</th>
+        <th>Этаж</th>
+        <th>Цена за ночь</th>
+        <th>Статус</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td colspan="6">Выберите даты и нажмите «Показать»</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Модальное окно бронирования -->
+<div id="bookModal" class="modal">
+  <div class="modal-content">
+    <h3>Бронирование номера <span id="modalRoom"></span></h3>
+    <p>Общая стоимость: <span id="totalPrice"></span> ₽</p>
+
+    <input type="text" id="guestName" placeholder="Ваше имя" required>
+    <input type="text" id="guestPhone" placeholder="Телефон" required>
+    <input type="email" id="guestEmail" placeholder="Email" required>
+
+    <button id="confirmBook">Подтвердить бронирование</button>
+  </div>
+</div>
+
+<!-- Модальное окно отмены -->
+<div id="cancelModal" class="modal">
+  <div class="modal-content">
+    <h3>Отмена бронирования</h3>
+
+    <input type="number" id="cancelBookingId" placeholder="Номер бронирования">
+    <input type="email" id="cancelEmail" placeholder="Email">
+
+    <button id="confirmCancel">Отменить бронирование</button>
+  </div>
+</div>
+
+<!-- Скрытый input для загрузки фото -->
+<input type="file" id="imageInput" accept="image/*" style="display:none">
+
+<script src="client.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+/* =========================
+   Базовые стили страницы
+   ========================= */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f7f9fc;
+  margin: 0;
+  color: #333;
+}
+
+header {
+  background-color: #0078d7;
+  color: #ffffff;
+  padding: 16px 30px;
+  font-size: 24px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.container {
+  padding: 25px 40px;
+}
+
+/* =========================
+   Панель управления
+   ========================= */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.controls label {
+  font-weight: 600;
+}
+
+input[type="date"],
+input[type="text"],
+input[type="email"],
+input[type="number"] {
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #cfcfcf;
+  font-size: 14px;
+  transition: border-color 0.25s;
+}
+
+input:focus {
+  border-color: #0078d7;
+  outline: none;
+}
+
+button {
+  background-color: #0078d7;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.25s, transform 0.1s;
+}
+
+button:hover {
+  background-color: #005ea1;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* =========================
+   Таблица номеров
+   ========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+th, td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #ededed;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background-color: #f2f2f2;
+  font-weight: 600;
+}
+
+tbody tr {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+  background-color: #f0f6ff;
+}
+
+tr.selected {
+  background-color: #d2e4ff;
+}
+
+/* =========================
+   Фото + кнопка загрузки
+   ========================= */
+.photo-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.photo-preview {
+  width: 300px;
+  height: 300px;
+  border-radius: 6px;
+  object-fit: cover;
+  background-color: #eaeaea;
+  display: block;
+}
+
+.photo-placeholder {
+  width: 300px;
+  height: 300px;
+  background-color: #eaeaea;
+  border-radius: 6px;
+}
+
+.photo-btn {
+  background-color: #f0f0f0;
+  color: #444;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 7px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.photo-btn:hover {
+  background-color: #0078d7;
+  color: #ffffff;
+}
+
+/* =========================
+   Статусы комнат
+   ========================= */
+
+.status-cell {
+  position: relative;
+  padding: 0; /* убираем влияние padding */
+}
+
+.status-cell .status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 110px;
+  text-align: center;
+}
+
+
+.status.Доступен {
+  background-color: #c8f7c5;
+  color: #226b1f;
+}
+
+.status.Забронирован {
+  background-color: #cfe2ff;
+  color: #0a3d91;
+}
+
+/* =========================
+   Модальные окна
+   ========================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.45);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 22px 24px;
+  border-radius: 12px;
+  width: 360px;
+  max-width: 95%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  animation: modalFade 0.3s ease;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #0078d7;
+}
+
+.modal-content p {
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.modal-content input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid #cfcfcf;
+  font-size: 14px;
+}
+
+.modal-content input:focus {
+  border-color: #0078d7;
+}
+
+.modal-content button {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+}
+
+/* =========================
+   Анимации
+   ========================= */
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
